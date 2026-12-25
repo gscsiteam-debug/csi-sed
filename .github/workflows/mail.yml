@@ -1,0 +1,10 @@
+name: mail
+on: {schedule: [{cron: '*/15 * * * *'}], workflow_dispatch: {}}
+concurrency: mail
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install supabase==2.10.0 && python scripts/mail.py
+        env: {SUPABASE_URL: '${{secrets.SUPABASE_URL}}', SUPABASE_SERVICE_KEY: '${{secrets.SUPABASE_SERVICE_KEY}}', MAIL_USER: '${{secrets.MAIL_USER}}', MAIL_PASS: '${{secrets.MAIL_PASS}}'}
